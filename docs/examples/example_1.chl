@@ -1,0 +1,5 @@
+function main -> int:
+    let const int num = 13;
+    @echo num;
+    return 0;
+end;
