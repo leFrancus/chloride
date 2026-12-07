@@ -7,4 +7,6 @@ add_executable(chloride
         main.cpp
         src/prog/lexer.cpp
         src/prog/lexer.h
-        src/prog/lexer.h)
+        src/prog/lexer.h
+        src/prog/parser.cpp
+        src/prog/parser.h)

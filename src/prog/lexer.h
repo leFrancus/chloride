@@ -1,7 +1,13 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <array>
 using namespace std;
 
-vector<array<string, 4>> tokenize(const string& source);
+
+struct Token {
+    string type;
+    string value;
+};
+
+vector<Token> flow(const string& source);
+vector<Token> tokenize(const vector<Token>& flow);
