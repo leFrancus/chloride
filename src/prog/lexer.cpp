@@ -91,6 +91,12 @@ vector<Token> flow(const string& source) {
             case (':'):
                 token.type = "COLON";
                 break;
+            case ('!'):
+                token.type = "EXCLAMATION";
+                break;
+            case ('?'):
+                token.type = "QUESTION";
+                break;
             default:
                 token.type = "CHAR";
                 break;
@@ -104,7 +110,7 @@ vector<Token> flow(const string& source) {
 
 
 vector<Token> tokenize(const vector<Token>& flow) {
-    vector<Token> structedTokens;
+    vector<Token> structTokens;
     string stringConstructor;
     string opConstructor;
     for (const Token& token : flow) {
@@ -114,23 +120,23 @@ vector<Token> tokenize(const vector<Token>& flow) {
             opConstructor.append(token.value);
         } else {
             if (!stringConstructor.empty()) {
-                Token structedToken;
-                structedToken.type = "ID"; // temp
-                structedToken.value = stringConstructor;
+                Token structToken;
+                structToken.type = "ID"; // temp
+                structToken.value = stringConstructor;
                 stringConstructor.clear();
 
-                structedTokens.push_back(structedToken);
+                structTokens.push_back(structToken);
             } else if (!opConstructor.empty()) {
-                Token structedToken;
-                structedToken.type = "OP"; // temp
-                structedToken.value = opConstructor;
+                Token structToken;
+                structToken.type = "OP"; // temp
+                structToken.value = opConstructor;
                 opConstructor.clear();
 
-                structedTokens.push_back(structedToken);
+                structTokens.push_back(structToken);
             }
-            structedTokens.push_back(token);
+            structTokens.push_back(token);
         }
     }
 
-    return structedTokens;
+    return structTokens;
 }

@@ -1,21 +1,4 @@
-function check_age {const int& age} -> logic:
-    if (age >= 18):
-        return true;
-    else:
-        return false;
-    end;
-end;
-
-
 function main {} -> int:
-    var int age;
-    @input >> age;
-    logic isAdult = check_age(age);
-    if (isAdult):
-        @echo "You're passed";
-    else:
-        @echo "Grow up first";
-    end;
-    @echo num;
+    @echo "Hello, world!";
     return 0;
 end;
